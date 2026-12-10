@@ -1,0 +1,4 @@
+<resources>
+    <!-- Base application theme. Compose owns the visual theming via SovrTheme. -->
+    <style name="Theme.SOVR" parent="android:Theme.Material.NoActionBar" />
+</resources>
