@@ -2,6 +2,7 @@ package com.sovr.app.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ElevatedCard
@@ -17,7 +18,8 @@ fun DashboardCard(
     title: String,
     value: String,
     caption: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    content: (@Composable ColumnScope.() -> Unit)? = null
 ) {
     ElevatedCard(modifier = modifier.fillMaxWidth()) {
         Column(
@@ -39,6 +41,7 @@ fun DashboardCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            content?.invoke(this)
         }
     }
 }
